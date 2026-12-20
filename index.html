@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>کاتالوگ دیجیتال</title>
+    <script>
+        (function () {
+            var ua = navigator.userAgent || '';
+            var platform = navigator.platform || '';
+            var isIOSDevice = /iPhone|iPad|iPod/i.test(ua);
+            var isIPadOSDesktop = platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+            var isIOS = isIOSDevice || isIPadOSDesktop;
+            window.__IS_IOS__ = isIOS;
+            if (isIOS) {
+                document.documentElement.classList.add('is-ios');
+            }
+        })();
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <button id="btn-toggle-drawer" class="hamburger-btn" type="button" aria-label="آرشیو کاتالوگ">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <button id="side-prev" class="side-nav-btn prev-btn-side" type="button" aria-label="صفحه قبلی">&#8249;</button>
+        <button id="side-next" class="side-nav-btn next-btn-side" type="button" aria-label="صفحه بعدی">&#8250;</button>
+
+        <div id="flipbook-wrapper" class="flipbook-wrapper">
+            <div id="shadow-container" class="book-shadow-container">
+                <div id="flipbook"></div>
+                <div id="spine-shadow" class="spine-shadow"></div>
+            </div>
+        </div>
+
+        <div class="page-progress-container">
+            <div id="page-progress-bar" class="page-progress-fill"></div>
+        </div>
+
+        <div class="ios-dock">
+            <button id="btn-toggle-settings" class="dock-btn" type="button" title="تنظیمات" aria-label="تنظیمات">⚙️</button>
+            <div class="dock-divider"></div>
+            <button id="btn-single" class="dock-btn" type="button" title="تک‌صفحه">📄</button>
+            <button id="btn-double" class="dock-btn" type="button" title="دو‌صفحه">📖</button>
+            <div class="dock-divider"></div>
+            <button id="btn-zoom-out" class="dock-btn" type="button" title="کوچک‌نمایی">-</button>
+            <button id="btn-zoom-in" class="dock-btn" type="button" title="بزرگ‌نمایی">+</button>
+            <div class="dock-divider"></div>
+            <button id="btn-sound" class="dock-btn" type="button" title="صدا">🔇</button>
+            <div class="dock-divider"></div>
+            <span id="current-page" class="dock-text">1</span>
+            <span class="dock-text">/</span>
+            <span id="total-pages" class="dock-total">1</span>
+        </div>
+
+        <aside id="catalog-drawer" class="catalog-drawer" aria-label="آرشیو کاتالوگ">
+            <div class="drawer-header">
+                <h3>آرشیو کاتالوگ‌ها</h3>
+                <button id="close-drawer" class="close-drawer-btn" type="button">&times;</button>
+            </div>
+            <div class="drawer-content">
+                <a href="#" class="catalog-item">
+                    <span class="catalog-title">کاتالوگ فعلی</span>
+                    <span class="catalog-date">نسخه تعاملی</span>
+                </a>
+            </div>
+        </aside>
+
+        <aside id="settings-drawer" class="settings-drawer" aria-label="تنظیمات">
+            <div class="drawer-header">
+                <h3>تنظیمات</h3>
+                <button id="close-settings" class="close-drawer-btn" type="button">&times;</button>
+            </div>
+            <div class="drawer-content settings-content">
+                <label class="setting-row" for="setting-hotspot-color">
+                    <span>رنگ هایلایت‌ها</span>
+                    <input id="setting-hotspot-color" type="color" value="#39ff14">
+                </label>
+                <label class="setting-row" for="setting-bg-color">
+                    <span>رنگ بک‌گراند</span>
+                    <input id="setting-bg-color" type="color" value="#5c6270">
+                </label>
+                <button id="btn-reset-settings" class="setting-reset-btn" type="button">بازگشت به پیش‌فرض</button>
+            </div>
+        </aside>
+
+        <div id="loading" class="loading-overlay">
+            <div class="spinner"></div>
+            <div id="loading-text">در حال بارگذاری کاتالوگ...</div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
